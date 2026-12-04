@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>विशेषण | MPSC PYQ ऑनलाइन टेस्ट</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fb;color:#20243a;font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+header{background:#18213b;color:white;padding:22px 16px;text-align:center}header h1{margin:0 0 8px;font-size:24px}header p{margin:0;color:#d9e2ff}
+main{max-width:760px;margin:18px auto;padding:0 12px}.info,.question,.result{background:white;border:1px solid #e1e5f0;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #1520440a}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}.qtitle{font-weight:700;font-size:18px;line-height:1.65}.meta{color:#6a7190;font-size:13px;margin-bottom:8px}
+label.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #dce1ed;border-radius:10px;padding:12px;margin:9px 0;cursor:pointer;line-height:1.5}label.option:has(input:checked){border-color:#346bd6;background:#eef4ff}input{margin-top:5px;accent-color:#346bd6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{border:0;border-radius:10px;padding:13px 18px;font-weight:700;font-size:16px;cursor:pointer;background:#2458c6;color:white}button.secondary{background:#e7ebf4;color:#28324e}.result{display:none;background:#eaf8ef;border-color:#b6e4c7}.explain{padding:12px 0;border-top:1px dashed #ccd5e5;margin-top:10px}.small{font-size:13px;color:#68718b}
+</style></head><body>
+<header><h1>📘 विशेषण — MPSC PYQ ऑनलाइन टेस्ट</h1><p>१० प्रश्न | प्रत्येक योग्य उत्तराला १ गुण | चुकीसाठी निगेटिव्ह मार्किंग नाही</p></header>
+<main><div class="info"><span>⏱️ सराव टेस्ट</span><span id="progress">उत्तर दिले: 0 / 10</span></div><div id="quiz"></div>
+<div class="actions"><button onclick="submitQuiz()">निकाल पाहा</button><button class="secondary" onclick="resetQuiz()">पुन्हा सोडवा</button></div>
+<div class="result" id="result"></div><p class="small">टीप: प्रश्न व पर्याय दिलेल्या स्क्रीनशॉटमधून तयार केले आहेत. स्क्रीनशॉटमध्ये वर्ष/परीक्षेचे नाव दिसत नसलेल्या प्रश्नांसाठी ते नमूद केलेले नाही.</p></main>
+<script>
+const qs=[
+{q:"विशेष्याची माहिती देणारा व विशेषणाचे गुण सांगणारा विकारी शब्द कोणता?",src:"स्क्रीनशॉटमधील प्रश्न",opts:["विशेषनाम","सामान्यनाम","विशेषण","धातू"],a:2,ex:"नामाबद्दल विशेष माहिती सांगून नामाचा गुण दर्शविणारा शब्द म्हणजे विशेषण."},
+{q:"पुढीलपैकी अनिश्चित संख्यावाचक विशेषण ओळखा.",src:"Combine Group B Mains 2023",opts:["पाच","चारी","तिसरा","थोडा"],a:3,ex:"‘थोडा’ ही निश्चित संख्या न दर्शवता अनिश्चित प्रमाण दर्शवते."},
+{q:"पृथक्त्ववाचक संख्या विशेषणाचे उदाहरण ओळखा.",src:"Group C Mains 2022",opts:["सहस्र किरणे","साठावे वर्ष","दुहेरी रंग","दहा-दहांचा गट"],a:3,ex:"‘दहा-दहांचा गट’ हा पृथक्त्ववाचक संख्याविशेषणाचा उदाहरणार्थ प्रयोग आहे."},
+{q:"‘आम्हां मुलांना कोण विचारतो?’ या वाक्यातील विशेषणाचा प्रकार ओळखा.",src:"Combine Group B Mains 2021",opts:["प्रश्नार्थक विशेषण","अनिश्चित विशेषण","सार्वनामिक विशेषण","नामसाधित विशेषण"],a:2,ex:"‘कोण’ हे प्रश्न विचारणारे सर्वनाम असून येथे सार्वनामिक विशेषण म्हणून आले आहे."},
+{q:"‘हसरे फूल’ या उदाहरणातील ‘हसरे’ हे कोणते विशेषण आहे?",src:"स्क्रीनशॉटमधील प्रश्न",opts:["धातुसाधित","नामसाधित","विधिविशेषण","यापैकी नाही"],a:0,ex:"‘हसरे’ हा ‘हस’ धातूपासून तयार झालेला शब्द असल्याने धातुसाधित विशेषण आहे."},
+{q:"‘स्पर्धेत गुणानुक्रमे पहिला, दुसरा, तिसरा’ या शब्दांचा विशेषण प्रकार ओळखा.",src:"स्क्रीनशॉटमधील प्रश्न",opts:["क्रमवाचक विशेषणे","आवृत्तिवाचक विशेषणे","पृथक्त्ववाचक विशेषणे","गुणविशेषणे"],a:0,ex:"पहिला, दुसरा, तिसरा हे क्रम दर्शवितात; म्हणून क्रमवाचक विशेषणे."},
+{q:"‘रामा फार उतावळा आहे’ या वाक्यात ‘उतावळा’ या विशेषणाचे विशेषण ओळखा.",src:"Combine Group B Mains 2020",opts:["रामा","आहे","फार","उतावळा"],a:2,ex:"‘फार’ हा शब्द ‘उतावळा’ या गुणाची तीव्रता दर्शवतो."},
+{q:"नाचणारा, वाकलेला व जळता हे शब्द वाक्यात विशेषण म्हणून वापरल्यास कोणत्या प्रकारचे विशेषण होतात?",src:"स्क्रीनशॉटमधील प्रश्न",opts:["क्रियाविशेषण","धातुसाधित विशेषण","क्रियाविशेषण अव्यय","वरीलपैकी कोणतेही नाही"],a:1,ex:"क्रियापद/धातूपासून तयार होऊन नामाचे वर्णन करणारे शब्द धातुसाधित विशेषण ठरतात."},
+{q:"‘विनय’ या शब्दापासून तयार झालेले विशेषण ओळखा.",src:"Forest Service Pre 2019",opts:["विनया","विनयशील","विनम्रता","विनता"],a:1,ex:"‘विनयशील’ हे ‘विनय’ या शब्दापासून तयार झालेले विशेषण आहे."},
+{q:"पुढीलपैकी आवृत्तिवाचक विशेषण कोणते?",src:"Forest Service Pre 2019",opts:["द्वितीय","दुप्पट","कोठला","सगळा"],a:1,ex:"‘दुप्पट’ संख्या किती पट झाली हे दर्शवते; म्हणून आवृत्तिवाचक संख्याविशेषण."}
+];
+const letters=["अ","ब","क","ड"];let submitted=false;
+function render(){document.getElementById("quiz").innerHTML=qs.map((q,i)=>`<section class="question"><div class="meta">प्रश्न ${i+1} • ${q.src}</div><div class="qtitle">${q.q}</div>${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" onchange="updateProgress()"> <span><b>(${letters[j]})</b> ${o}</span></label>`).join("")}<div class="explain" id="e${i}" style="display:none"></div></section>`).join("");}
+function updateProgress(){let n=qs.filter((q,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;document.getElementById("progress").textContent=`उत्तर दिले: ${n} / ${qs.length}`;}
+function submitQuiz(){if(submitted)return;submitted=true;let score=0,correct=0,un=0;qs.forEach((q,i)=>{let s=document.querySelector(`input[name=q${i}]:checked`),val=s?+s.value:-1;if(val===q.a)score++;if(val===q.a)correct++;if(val<0)un++;let el=document.getElementById("e"+i);el.style.display="block";el.innerHTML=`<b>${val===q.a?"✅ बरोबर":"📌 योग्य उत्तर"}: (${letters[q.a]}) ${q.opts[q.a]}</b><br>${q.ex}`;});let r=document.getElementById("result");r.style.display="block";r.innerHTML=`<h2>तुमचा निकाल: ${score} / ${qs.length}</h2><p>योग्य: ${correct} • अनुत्तरित: ${un}</p><p>प्रत्येक प्रश्न १ गुण. सर्व प्रश्नांची उत्तरे व स्पष्टीकरण खाली दिले आहे.</p>`;r.scrollIntoView({behavior:"smooth"});}
+function resetQuiz(){submitted=false;render();document.getElementById("result").style.display="none";updateProgress();window.scrollTo({top:0,behavior:"smooth"});}
+render();
+</script></body></html>
